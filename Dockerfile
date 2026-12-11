@@ -42,5 +42,7 @@ RUN PS_DATABASE_URI=sqlite:////tmp/build.db SECRET_KEY=build DJANGO_DEBUG=False 
 
 COPY deploy/start.sh /app/start.sh
 RUN chmod +x /app/start.sh
+ENV HOME=/tmp
+RUN mkdir -p /tmp/media && chmod -R 777 /app /tmp/media
 EXPOSE 8000
 CMD ["/app/start.sh"]
