@@ -3,9 +3,13 @@
 set -e
 cd /app
 
-if ! wger bootstrap --no-process-static; then
-    echo "Initialisation de la base impossible, arrêt."
-    exit 1
+export MALLOC_ARENA_MAX=2
+
+if ! python3 manage.py shell -c "import sys; from django.contrib.auth.models import User; sys.exit(0 if User.objects.filter(username='admin').exists() else 1)" >/dev/null 2>&1; then
+    if ! wger bootstrap --no-process-static; then
+        echo "Initialisation de la base impossible, arrêt."
+        exit 1
+    fi
 fi
 
 python3 manage.py migrate --no-input
@@ -22,4 +26,4 @@ fi
 
 exec gunicorn wger.wsgi:application \
     --bind 0.0.0.0:${PORT:-8000} \
-    --workers 1 --threads 4 --timeout 120
+    --workers 1 --timeout 120 --max-requests 200 --max-requests-jitter 30
