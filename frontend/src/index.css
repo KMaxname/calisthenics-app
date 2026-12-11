@@ -1,0 +1,31 @@
+body {
+    margin: 0;
+    font-family: 'Open Sans Light', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+    font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+
+
+html {
+    min-height: 100%;
+    background: #F5F7F4;
+}
+
+body {
+    min-height: 100vh;
+    overscroll-behavior-y: none;
+}
+
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button, [role="button"] {
+    touch-action: manipulation;
+}

@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: calisthenics
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /
+    envVars:
+      - key: DJANGO_DEBUG
+        value: "False"
+      - key: X_FORWARDED_PROTO_HEADER_SET
+        value: "True"
+      - key: ALLOW_REGISTRATION
+        value: "False"
+      - key: ALLOW_GUEST_USERS
+        value: "False"
+      - key: TIME_ZONE
+        value: Asia/Manila
+      - key: SECRET_KEY
+        generateValue: true
+      - key: PS_DATABASE_URI
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: SITE_URL
+        sync: false
+      - key: CSRF_TRUSTED_ORIGINS
+        sync: false

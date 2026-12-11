@@ -1,0 +1,25 @@
+{
+  "id": "/",
+  "short_name": "Wger Training",
+  "name": "Wger — Entraînement",
+  "description": "Ton espace personnel de calisthenics et de renforcement musculaire.",
+  "lang": "fr",
+  "start_url": "/fr/dashboard",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#152C25",
+  "background_color": "#F6F7F4",
+  "icons": [
+    {
+      "src": "/logo192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/logo512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
